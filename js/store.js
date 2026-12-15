@@ -2,7 +2,7 @@
 
 const KEY = 'ficta_state_v1';
 
-export const CURRENT_VERSION = '0.9.5';
+export const CURRENT_VERSION = '0.9.6';
 
 export const CARD_THEMES = [
   { id: 'azul', label: 'Azul' },

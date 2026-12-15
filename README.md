@@ -1,6 +1,6 @@
 # Ficta
 
-PWA de finanças fictícias para LARP, RPG de mesa e conteúdo — banco, cripto, ações,
+App de finanças fictícias para LARP, RPG de mesa e conteúdo — banco, cripto, ações,
 cartões de PnL e e-commerce em um único app. Tudo é inventado, local e grátis.
 
 ## Rodar
@@ -23,8 +23,8 @@ versão publicada em HTTPS.
 
 **https://nicolasarthurbernardi-ops.github.io/ficta/**
 
-A versão 0.9.5 está no GitHub Pages, em HTTPS, pronta para instalar no iPhone e no
-Android. O repositório fica em
+A versão 0.9.6 está no GitHub Pages, em HTTPS. No iPhone e no navegador ela é um
+PWA instalável; no Android há também o APK assinado **0.9.6**. O repositório fica em
 `https://github.com/nicolasarthurbernardi-ops/ficta`; a pasta `ficta/` é a fonte e o
 repositório contém uma cópia publicada dela.
 
@@ -36,9 +36,10 @@ Para abrir no celular, aponte a câmera para o código:
 
 - **Banco** — conta corrente, poupança, cartão, PIX, transferências, pagamentos,
   extrato, ofertas e cartão de débito.
-- **Cripto** — home com perfil, saldo e variação, cartão Dinheiro, tokens em cards
-  com P&L do dia e busca flutuante; alocação pelo ícone de gráfico; envio,
-  recebimento, troca, rendimento e mercado com 483 moedas CC0.
+- **Cripto** — home com perfil, saldo e centavos, variação do dia, gráfico do
+  portfólio com períodos, cinco ações rápidas, cartão Dinheiro, tokens em cards com P&L
+  de 24h e busca flutuante; alocação pelo ícone de gráfico; envio, recebimento, troca,
+  rendimento e mercado com 483 moedas CC0.
 - **Ações** — portfólio, gráfico por período, ordens simuladas e poder de compra.
 - **Cartões PnL** — imagem de resultado no estilo exchange, sempre marcada como
   simulação.
@@ -68,15 +69,23 @@ Em **Ajustes › Aplicativo**:
   ou “Instalar app”.
 - O botão também aparece no rodapé do menu lateral.
 
-O Ficta é um **PWA**: não existe `.apk` nem `.ipa` e não passa pela App Store ou Play
-Store. Ele é instalado pelo navegador e abre em tela cheia como um app normal. A
-versão publicada já está em **HTTPS**; localhost também serve para testar no
-computador. Qualquer host estático funciona, por exemplo GitHub Pages, Netlify ou
-Cloudflare Pages: basta enviar o conteúdo de `ficta/`.
+O Ficta funciona de duas formas: **APK Android** e **PWA**. O APK é um app nativo
+instalável (Android 9+), com o site embutido e sem permissão de internet; o PWA é
+instalado pelo navegador no iPhone e também no Android, sem passar pela App Store ou
+Play Store. A versão publicada já está em **HTTPS**; localhost também serve para testar
+no computador. Qualquer host estático funciona, por exemplo GitHub Pages, Netlify ou
+Cloudflare Pages: basta enviar o conteúdo de `ficta/` (sem a pasta `android/`).
 
+**Android · APK:** baixe `ficta-0.9.6.apk` em
+`https://github.com/nicolasarthurbernardi-ops/ficta/releases/download/v0.9.6/ficta-0.9.6.apk`
+e abra o arquivo no aparelho. O Android pode pedir para permitir a instalação de apps
+dessa origem; o Ficta não pede internet e guarda tudo no próprio aparelho. O APK foi
+assinado com um keystore de demonstração local — para atualizar, use o mesmo keystore
+ou desinstale a versão antiga antes.
 **iPhone/iPad:** abra no Safari › Compartilhar › **Adicionar à Tela de Início** ›
 Adicionar.
-**Android:** abra no Chrome › menu de três pontos › **Instalar app** › Instalar.
+**Android · PWA (alternativa):** abra no Chrome › menu de três pontos › **Instalar app**
+› Instalar.
 
 O sistema captura o ícone no momento da instalação. Se o Ficta já estiver na tela de
 início, remova e adicione de novo depois de trocar a imagem do app.
@@ -99,6 +108,21 @@ Depois abra essa URL no Safari (iPhone) ou no Chrome (Android) e use o botão de
 instalação em **Ajustes › Aplicativo** (**Como instalar no celular**). Todos os
 caminhos são relativos, então o app funciona tanto na raiz do domínio quanto em uma
 subpasta.
+
+### Gerar o APK
+
+O código nativo fica em `ficta/android/` e não depende de Gradle:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File ficta\android\build-apk.ps1
+```
+
+O script precisa do JDK 17 e do Android SDK (`build-tools 35`, `platforms android-35`);
+por padrão usa a pasta de ferramentas local do projeto no Windows. Ele gera
+`ficta/android/dist/ficta-0.9.6.apk`, assinado com o keystore local de demonstração. O
+WebView carrega `assets/www` pela origem virtual
+`https://appassets.androidplatform.net`, sem Service Worker e sem permissão de
+internet. Detalhes de assinatura, QA e limitações no `ESTADO.md`.
 
 ## Bloqueio e Face ID
 
@@ -130,7 +154,7 @@ pensados para não quebrar a encenação:
   vai embutida no projeto (`fonts/sf-pro-var.woff2`). SF Pro é uma fonte proprietária
   da Apple; aqui ela é usada localmente, sem CDN e sem afiliação com a Apple.
 - Todos os dados ficam no `localStorage` (`ficta_state_v1`) do próprio aparelho.
-- O service worker (`ficta-v0.9.5`) guarda o app, a fonte, os cinco manifests, os
+- O service worker (`ficta-v0.9.6`) guarda o app, a fonte, os cinco manifests, os
   ícones e a imagem de divulgação para abrir sem internet.
 - O Face ID é uma simulação visual: nenhuma câmera, biometria ou permissão do
   aparelho é usada.

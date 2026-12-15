@@ -1,5 +1,5 @@
 // Ficta — service worker offline (sem dependências, sem rede após o primeiro carregamento)
-const CACHE = 'ficta-v0.9.5';
+const CACHE = 'ficta-v0.9.6';
 const SHELL = [
   './',
   './index.html',

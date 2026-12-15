@@ -340,17 +340,16 @@ function coinRow(h) {
   const tone = valueTone(h.change24h);
   const staked = (h.staked || 0) > 0;
   const hide = getState().ui.hideBalances;
-  // O card da carteira mostra o ganho/perda do dia em dinheiro, como na referência.
-  const pnl = value - value / (1 + (Number(h.change24h) || 0) / 100);
-  return `<button class="row wallet-row" data-coin="${h.id}" aria-label="${esc(h.name)}, ${hide ? 'valor oculto' : fmtMoney(value)}, ${hide ? 'variação oculta' : fmtMoney(pnl, { sign: true })} hoje. Abrir detalhes.">
-    ${coinAvatar(h, 36)}
+  const pct = hide ? '••••' : `${icon(tone === 'down' ? 'arrowDownLeft' : 'arrowUpRight', 11)} ${fmtPct(h.change24h)}`;
+  return `<button class="row wallet-row" data-coin="${h.id}" aria-label="${esc(h.name)}, ${hide ? 'valor oculto' : fmtMoney(value)}, ${hide ? 'variação oculta' : fmtPct(h.change24h)} em 24 horas. Abrir detalhes.">
+    ${coinAvatar(h, 40)}
     <span class="row-main">
       <span class="row-title">${esc(h.name)}</span>
       <span class="row-sub">${fmtQty(h.amount)} ${esc(h.symbol)}${staked ? ' · em rendimento' : ''}</span>
     </span>
     <span class="row-end">
       <span class="row-amount">${hide ? '••••' : fmtMoney(value)}</span>
-      <span class="row-pnl ${tone === 'up' ? 'up' : tone === 'down' ? 'down' : ''}">${hide ? '••••' : fmtMoney(pnl, { sign: true })}</span>
+      <span class="row-pnl ${tone === 'up' ? 'up' : tone === 'down' ? 'down' : ''}">${pct}</span>
     </span>
   </button>`;
 }
@@ -551,6 +550,14 @@ function openProfile() {
 /* Home cripto                                                         */
 /* ------------------------------------------------------------------ */
 
+function heroBalance(value, hide) {
+  if (hide) return 'R$ ••••••';
+  const text = fmtMoney(value);
+  const match = text.match(/^(.*?)([.,]\d{2})$/);
+  if (!match) return esc(text);
+  return `${esc(match[1])}<span class="hero-cents">${esc(match[2])}</span>`;
+}
+
 export function cryptoHome() {
   const s = getState();
   const c = s.crypto;
@@ -564,15 +571,16 @@ export function cryptoHome() {
   const hide = s.ui.hideBalances;
   const deviceEl = document.getElementById('device');
   if (deviceEl) deviceEl.dataset.cryptotab = coinView.tab;
-  const center = walletTab
-    ? `<button type="button" class="topbar-title-btn" data-action="toggle-hide" aria-pressed="${hide}" aria-label="${hide ? 'Mostrar saldos' : 'Ocultar saldos'}"><span class="topbar-title">Carteira</span><span class="topbar-eye">${icon(hide ? 'eyeOff' : 'eye', 19)}</span></button>`
-    : `<span class="topbar-title">Mercado</span>`;
+  const center = `<span class="topbar-title">${walletTab ? 'Carteira' : 'Mercado'}</span>`;
   const deltaTone = valueTone(delta.pct);
   const initial = (s.profile.name || s.profile.bankName || 'F').trim().charAt(0).toUpperCase();
-  // O topo mantém só a alocação e o sino; caixa agora fica no cartão “Dinheiro”.
+  const balanceText = fmtMoney(total);
+  const balanceLong = !hide && balanceText.length > 13;
+  // O topo mantém só a alocação e o sino; o olho fica junto do saldo, como no Phantom.
   const topActions = walletTab
     ? `<button class="icon-btn" data-top-action="alloc" aria-label="Ver alocação da carteira">${icon('chart', 20)}</button>`
     : '';
+  const chartHtml = walletTab ? portfolioChart(c, total, delta, hide) : '';
 
   const walletHtml = `
     <button type="button" class="wallet-profile" data-profile aria-label="Abrir perfil de ${esc(s.profile.name || 'Você')}">
@@ -584,11 +592,24 @@ export function cryptoHome() {
     </button>
 
     <div class="wallet-hero">
-      <div class="hero-value" data-god-total role="button" tabindex="0" aria-label="Portfólio. Toque três vezes ou segure para editar.">${hide ? 'R$ ••••••' : fmtMoney(total)}</div>
+      <div class="wallet-balance-line">
+        <div class="hero-value${balanceLong ? ' is-long' : ''}" data-god-total role="button" tabindex="0" aria-label="Portfólio. Toque três vezes ou segure para editar.">${heroBalance(total, hide)}</div>
+        <button type="button" class="hero-eye" data-action="toggle-hide" aria-pressed="${hide}" aria-label="${hide ? 'Mostrar saldos' : 'Ocultar saldos'}">${icon(hide ? 'eyeOff' : 'eye', 18)}</button>
+      </div>
       <div class="delta wallet-delta ${deltaTone}">
         <span class="delta-abs">${hide ? '••••' : fmtMoney(delta.abs, { sign: true })}</span>
         <span class="pct-pill">${hide ? '••' : fmtPct(delta.pct)}</span>
       </div>
+    </div>
+
+    ${chartHtml ? `<div class="wallet-chart" data-pf-slot>${chartHtml}</div>` : ''}
+
+    <div class="qa-grid wallet-actions" role="group" aria-label="Ações da carteira">
+      <button type="button" class="qa" data-wallet-action="buy">${icon('plus', 22)}<span>Comprar</span></button>
+      <button type="button" class="qa" data-wallet-action="swap">${icon('swap', 22)}<span>Trocar</span></button>
+      <button type="button" class="qa" data-wallet-action="send">${icon('arrowUp', 22)}<span>Enviar</span></button>
+      <button type="button" class="qa" data-wallet-action="receive">${icon('arrowDown', 22)}<span>Receber</span></button>
+      <button type="button" class="qa" data-wallet-action="stake">${icon('layers', 22)}<span>Render</span></button>
     </div>
 
     <button type="button" class="crypto-cash" data-cash-row aria-label="Dinheiro ${hide ? 'oculto' : fmtMoney(c.cash)}. Abrir saldo em caixa.">
@@ -650,6 +671,20 @@ export function cryptoHome() {
       if (topAlloc) topAlloc.onclick = () => openAllocation();
       const profileBtn = root.querySelector('[data-profile]');
       if (profileBtn) profileBtn.onclick = () => openProfile();
+      bindPortfolioChart(root);
+      // Ações rápidas da home, no mesmo espírito da carteira do Phantom.
+      const actionCoin = [...c.holdings].sort((a, b) => (b.amount * b.price) - (a.amount * a.price))[0] || null;
+      root.querySelectorAll('[data-wallet-action]').forEach((b) => {
+        b.onclick = () => {
+          if (!actionCoin) return openAddCoin();
+          const action = b.dataset.walletAction;
+          if (action === 'buy') openBuy(actionCoin.id);
+          else if (action === 'swap') openSwap(actionCoin.id);
+          else if (action === 'send') openSend(actionCoin.id);
+          else if (action === 'receive') openReceive(actionCoin.id);
+          else if (action === 'stake') openStakePicker();
+        };
+      });
       const cashRow = root.querySelector('[data-cash-row]');
       if (cashRow) cashRow.onclick = () => openCashEditor();
       const tokensHead = root.querySelector('[data-tokens-market]');

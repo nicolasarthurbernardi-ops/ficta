@@ -21,6 +21,7 @@ export function settingsView() {
   const appIconLabel = APP_ICONS.find((item) => item.id === appIcon).label;
   const installed = isInstalled();
   const canInstall = canPromptInstall();
+  const nativeApp = !!window.__FICTA_NATIVE__;
 
   const html = `
     ${topbar({ title: 'Configurações', back: true })}
@@ -50,9 +51,9 @@ export function settingsView() {
         </div>
 
         ${installed
-          ? `<div class="install-done">${icon('check', 18)}<span><strong>App instalado</strong><small>Abrindo sem a barra do navegador.</small></span></div>`
+          ? `<div class="install-done">${icon('check', 18)}<span><strong>App instalado</strong><small>${nativeApp ? 'Versão Android, sem navegador.' : 'Abrindo sem a barra do navegador.'}</small></span></div>`
           : `<button class="btn btn-primary btn-block" data-install>${icon(canInstall ? 'download' : 'share', 17)} ${canInstall ? 'Instalar o Ficta' : 'Como instalar no celular'}</button>`}
-        <p class="sheet-note" style="padding:0 4px">O ícone vale para a próxima instalação. Se o Ficta já está na tela de início, remova e adicione de novo para atualizar a imagem.</p>
+        <p class="sheet-note" style="padding:0 4px">${nativeApp ? 'No app Android, a imagem escolhida atualiza o ícone na tela inicial.' : 'O ícone vale para a próxima instalação. Se o Ficta já está na tela de início, remova e adicione de novo para atualizar a imagem.'}</p>
       </div>
 
       <div class="settings-title">Identidade do banco</div>

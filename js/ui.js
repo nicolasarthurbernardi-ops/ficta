@@ -43,6 +43,7 @@ const ICONS = {
   chevronRight: '<path d="M9 5l7 7-7 7"/>',
   chevronDown: '<path d="M5 9l7 7 7-7"/>',
   arrowDown: '<path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/>',
+  arrowUp: '<path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>',
   bolt: '<path d="M13 2 3 14h8l-1 8 10-12h-8z"/>',
   users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   play: '<path d="M8 5v14l11-7z"/>',
@@ -364,6 +365,20 @@ export async function copyText(text) {
 }
 
 export function downloadBlob(filename, blob) {
+  if (window.__FICTA_NATIVE__ && window.FictaNative && typeof window.FictaNative.saveFile === 'function') {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const result = String(reader.result || '');
+        const comma = result.indexOf(',');
+        if (comma > -1) {
+          window.FictaNative.saveFile(filename, blob.type || 'application/octet-stream', result.slice(comma + 1));
+        }
+      } catch (e) { /* sem ponte de download */ }
+    };
+    reader.readAsDataURL(blob);
+    return;
+  }
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

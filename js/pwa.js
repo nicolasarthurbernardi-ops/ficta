@@ -21,7 +21,7 @@ function checkStandalone() {
 }
 
 export function isInstalled() {
-  return justInstalled || checkStandalone();
+  return window.__FICTA_NATIVE__ === true || justInstalled || checkStandalone();
 }
 
 export function canPromptInstall() {
@@ -82,6 +82,10 @@ export function applyAppIcon(id) {
   if (favicon) {
     favicon.setAttribute('type', 'image/png');
     favicon.setAttribute('href', `icons/app-${iconId}-192.png`);
+  }
+
+  if (window.__FICTA_NATIVE__ && window.FictaNative && typeof window.FictaNative.setIcon === 'function') {
+    try { window.FictaNative.setIcon(iconId); } catch (e) { /* wrapper sem a ponte nativa */ }
   }
 
   return iconId;

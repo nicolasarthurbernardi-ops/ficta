@@ -1125,6 +1125,37 @@ button.mover:active { transform: scale(.97); }
 .coin-list.wallet-list .row-sub { margin-top: 1px; font-size: 12px; font-weight: 500; color: #8E8E98; }
 .coin-list.wallet-list .row-amount { font-size: 16px; font-weight: 700; letter-spacing: -.045em; font-variant-numeric: lining-nums proportional-nums; }
 .coin-list.wallet-list .row-pnl { font-size: 11.5px; margin-top: 2px; font-weight: 600; font-variant-numeric: lining-nums proportional-nums; }
+
+/* Home cripto com os detalhes que aproximam a tela do Phantom:
+   centavos em cinza, gráfico do portfólio e cinco ações rápidas. */
+.wallet-balance-line { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.wallet-hero .hero-value { font-size: clamp(32px, 11vw, 44px); white-space: nowrap; min-width: 0; }
+.wallet-hero .hero-value.is-long { font-size: clamp(24px, 8.2vw, 34px); }
+.hero-cents { color: #7E7E89; font-size: .56em; font-weight: 750; letter-spacing: -.02em; }
+.hero-eye {
+  flex-shrink: 0; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; background: transparent; color: #8E8E98;
+  cursor: pointer; touch-action: manipulation;
+}
+.hero-eye:active { background: rgba(255, 255, 255, .06); }
+.hero-eye:focus-visible { outline: 2px solid #B9A5FF; outline-offset: 1px; }
+.hero-eye .ic { width: 18px; height: 18px; }
+.wallet-chart { margin-top: 2px; }
+.wallet-chart .pf-chart { margin-top: 0; }
+.wallet-chart .pf-plot { height: clamp(122px, 39vw, 152px); }
+.device[data-mode="crypto"] .wallet-actions { margin-top: 14px; }
+.wallet-actions .qa span { font-size: 11.5px; line-height: 1.1; }
+.coin-list.wallet-list { gap: 6px; }
+.coin-list.wallet-list .row {
+  background: #161619; border-color: rgba(255, 255, 255, .035); border-radius: 16px;
+  padding: 10px 13px; min-height: 64px; gap: 13px;
+}
+.coin-list.wallet-list .row-pnl { display: inline-flex; align-items: center; gap: 3px; justify-content: flex-end; font-size: 12px; font-weight: 650; }
+.coin-list.wallet-list .row-pnl .ic { width: 12px; height: 12px; stroke-width: 2.2; }
+@media (max-width: 370px) {
+  .wallet-chart .pf-chart { margin-left: -14px; margin-right: -14px; }
+  .wallet-chart .pf-ranges { margin-left: 14px; margin-right: 14px; }
+}
 .token-head { margin-bottom: 12px; }
 .wallet-sort {
   width: 30px; height: 30px; border: 0; border-radius: 50%;

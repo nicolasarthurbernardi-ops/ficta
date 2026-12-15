@@ -10,6 +10,14 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Ficta">
   <meta name="application-name" content="Ficta">
+  <script>
+    try {
+      if (/FictaApp\//.test(navigator.userAgent)) {
+        window.__FICTA_NATIVE__ = true;
+        document.documentElement.setAttribute('data-native-app', '');
+      }
+    } catch (e) { /* segue como PWA */ }
+  </script>
   <title>Ficta — finanças fictícias</title>
   <link rel="manifest" href="manifest-azul.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">

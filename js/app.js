@@ -613,8 +613,9 @@ init();
 
 document.addEventListener('ficta:installed', () => renderView());
 
-// Service worker (PWA offline). Falha silenciosa em file:// ou navegadores sem suporte.
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+// Service worker (PWA offline). O APK carrega os arquivos embutidos e não usa SW.
+// Falha silenciosa em file:// ou navegadores sem suporte.
+if (!window.__FICTA_NATIVE__ && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => { /* sem SW: app continua funcionando */ });
   });
