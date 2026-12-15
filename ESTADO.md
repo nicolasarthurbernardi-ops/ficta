@@ -100,7 +100,7 @@ antiga antes de instalar a nova.
 - `apksigner verify`: assinatura v3 válida; certificado SHA-256
   `d8fb0577c3f42b01092acc9e18cceba48d01bb2d2f5c2fcc93e8b8e48b06538d`.
 - `zipalign -c -v 4`: pacote alinhado.
-- ZIP: 90 entradas, 40 arquivos em `assets/www/`, nenhuma barra invertida;
+- ZIP: 87 entradas, 40 arquivos em `assets/www/`, nenhuma barra invertida;
   `resources.arsc` armazenado sem compressão (exigência do Android 11+).
 - Aliases `LauncherAzul`, `LauncherRoxo`, `LauncherVerde` e `LauncherGrafite`
   presentes, só o Azul habilitado na primeira instalação.
