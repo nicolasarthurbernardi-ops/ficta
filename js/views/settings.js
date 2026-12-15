@@ -23,7 +23,7 @@ export function settingsView() {
   const canInstall = canPromptInstall();
   const nativeApp = !!window.__FICTA_NATIVE__;
   const android = isAndroid();
-  const apkUrl = `https://github.com/nicolasarthurbernardi-ops/ficta/releases/download/v${CURRENT_VERSION}/ficta-${CURRENT_VERSION}.apk`;
+  const apkUrl = 'https://github.com/nicolasarthurbernardi-ops/ficta/releases/latest/download/ficta.apk';
 
   const html = `
     ${topbar({ title: 'Configurações', back: true })}

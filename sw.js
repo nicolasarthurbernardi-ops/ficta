@@ -3,6 +3,7 @@ const CACHE = 'ficta-v0.9.6';
 const SHELL = [
   './',
   './index.html',
+  './baixar.html',
   './manifest.webmanifest',
   './manifest-azul.webmanifest',
   './manifest-roxo.webmanifest',
@@ -40,6 +41,7 @@ const SHELL = [
   './icons/app-grafite-512.png',
   './assets/ficta-no-celular.jpg',
   './assets/ficta-no-celular-thumb.jpg',
+  './assets/ficta-pages-qr.png',
 ];
 
 self.addEventListener('install', (event) => {

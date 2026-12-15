@@ -33,7 +33,7 @@ A versão 0.9.6 tem duas formas de uso:
 - **App Android 0.9.6**: pacote `com.ficta.app`, `versionCode 906`, `minSdk 28`
   (Android 9), `targetSdk 34`, retrato, offline. O WebView carrega `assets/www` pela
   origem virtual `https://appassets.androidplatform.net`; o Service Worker não é
-  usado no modo nativo. O APK final tem **2,15 MB**, foi alinhado com `zipalign` e
+  usado no modo nativo. O APK final tem **2,16 MB**, foi alinhado com `zipalign` e
   assinado com o esquema v3 (compatível com o `minSdk 28`). O certificado é de
   demonstração, gerado localmente.
 - **Ponte nativa**: `FictaNative.isNative()`, `setIcon(id)` e `saveFile(nome, mime,
@@ -45,10 +45,17 @@ A versão 0.9.6 tem duas formas de uso:
   `https://nicolasarthurbernardi-ops.github.io/ficta/`, com os quatro ícones e o
   service worker. No iPhone, a instalação é Safari › Compartilhar › Adicionar à Tela
   de Início; não existe IPA nativo.
-- **Download do APK dentro do app**: no Android rodando como PWA/navegador,
-  **Ajustes › Aplicativo** mostra o botão **Baixar o APK (Android 9+)**, ligado ao
-  anexo do release `v0.9.6`. No APK nativo o botão não aparece, porque o app já está
-  instalado.
+- **Download no site**: existe uma página própria em
+  `https://nicolasarthurbernardi-ops.github.io/ficta/baixar.html`, com o botão
+  **Baixar o APK**, QR code do site, requisitos, passo a passo de instalação e as
+  instruções de PWA para iPhone e Android. O link **Baixar o APK para Android**
+  aparece no onboarding (antes de entrar) e no rodapé do menu lateral. No Android
+  rodando como PWA/navegador, **Ajustes › Aplicativo** também mostra o botão
+  **Baixar o APK (Android 9+)**.
+- **Link fixo para o APK mais recente**: o release tem o anexo
+  `ficta-0.9.6.apk` e uma cópia chamada `ficta.apk`; o site usa
+  `releases/latest/download/ficta.apk`, então o botão continua válido nas próximas
+  versões desde que cada release publique o mesmo nome.
 - **Face ID simulado e controles ocultos** preservados: sem câmera, PIN local;
   toque triplo ou long-press (~650 ms) nos saldos, tokens, cartões e títulos edita os
   dados; o FAB abre as ações rápidas; o gráfico do topo abre a alocação.
@@ -100,7 +107,7 @@ antiga antes de instalar a nova.
 - `apksigner verify`: assinatura v3 válida; certificado SHA-256
   `d8fb0577c3f42b01092acc9e18cceba48d01bb2d2f5c2fcc93e8b8e48b06538d`.
 - `zipalign -c -v 4`: pacote alinhado.
-- ZIP: 87 entradas, 40 arquivos em `assets/www/`, nenhuma barra invertida;
+- ZIP: 88 entradas, 41 arquivos em `assets/www/`, nenhuma barra invertida;
   `resources.arsc` armazenado sem compressão (exigência do Android 11+).
 - Aliases `LauncherAzul`, `LauncherRoxo`, `LauncherVerde` e `LauncherGrafite`
   presentes, só o Azul habilitado na primeira instalação.
@@ -150,9 +157,15 @@ arte, ícone proprietário ou código da Phantom (ou do LarpBank) foi copiado.
   (`buy/swap/send/receive/stake`), oito tokens, cartão Dinheiro, FAB e
   `scrollWidth` 390/390; zero erros de console; drawer “Ficta 0.9.6 · protótipo”.
 - **Ajustes no Android**: com UA de Android, o botão **Baixar o APK (Android 9+)**
-  aparece em Aplicativo com o href do release, sem overflow (390/390) e sem erros.
+  aparece em Aplicativo com o href fixo do release, sem overflow (390/390) e sem
+  erros.
+- **Página de download**: em 390×844 e 320×700, `baixar.html` sem overflow
+  (390/390 e 320/320), fonte SF Pro carregada, botão do APK visível com o href
+  `releases/latest/download/ficta.apk`, QR code carregado e zero erros de console.
+  O link do APK aparece no onboarding e no drawer, ambos levando a `baixar.html`.
 - **Download do release**: `HTTP 200`, `content-type
-  application/vnd.android.package-archive`, 2.255.907 bytes.
+  application/vnd.android.package-archive`, 2.260.071 bytes; o anexo fixo
+  `ficta.apk` tem o mesmo tamanho.
 
 ## Publicação
 
@@ -160,10 +173,13 @@ arte, ícone proprietário ou código da Phantom (ou do LarpBank) foi copiado.
   branch `main`, raiz, `.nojekyll`). A versão 0.9.6 está no ar com o cache
   `ficta-v0.9.6` e o service worker em rede-primeiro.
 - **Repositório:** `https://github.com/nicolasarthurbernardi-ops/ficta`.
+- **Página de download:**
+  `https://nicolasarthurbernardi-ops.github.io/ficta/baixar.html`.
 - **APK:** `ficta/android/dist/ficta-0.9.6.apk` e o anexo do release `v0.9.6`:
   `https://github.com/nicolasarthurbernardi-ops/ficta/releases/tag/v0.9.6`.
-  Download direto:
-  `https://github.com/nicolasarthurbernardi-ops/ficta/releases/download/v0.9.6/ficta-0.9.6.apk`.
+  Link fixo para o mais recente:
+  `https://github.com/nicolasarthurbernardi-ops/ficta/releases/latest/download/ficta.apk`
+  (o anexo versionado `ficta-0.9.6.apk` continua disponível).
 - O keystore e a pasta `android/` não fazem parte do site publicado.
 
 ## Estrutura
@@ -171,6 +187,7 @@ arte, ícone proprietário ou código da Phantom (ou do LarpBank) foi copiado.
 ```
 ficta/
   index.html
+  baixar.html
   manifest.webmanifest
   manifest-azul.webmanifest
   manifest-roxo.webmanifest

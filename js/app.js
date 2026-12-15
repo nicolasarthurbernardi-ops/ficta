@@ -13,7 +13,7 @@ import { pnlView } from './views/pnl.js';
 import { ecomHome } from './views/ecom.js';
 import { notifyView } from './views/notify.js';
 import { settingsView } from './views/settings.js';
-import { initPwa, applyAppIcon, installFlow, isInstalled } from './pwa.js';
+import { initPwa, applyAppIcon, installFlow, isInstalled, isAndroid, isIos } from './pwa.js';
 
 initPwa();
 
@@ -175,6 +175,7 @@ function openDrawer() {
   const unread = unreadNotifications();
   const initial = String(s.profile.name || 'Você').trim().charAt(0).toUpperCase() || 'F';
   const itemById = Object.fromEntries(DRAWER_ITEMS.map((it) => [it.id, it]));
+  const downloadLabel = isAndroid() ? 'Baixar o APK para Android' : isIos() ? 'Instalar no iPhone ou iPad' : 'Baixar o app no celular';
   const layer = document.createElement('div');
   layer.className = 'drawer-layer';
   layer.innerHTML = `<aside class="drawer" role="dialog" aria-modal="true" aria-label="Menu">
@@ -200,6 +201,7 @@ function openDrawer() {
     </nav>
     <div class="drawer-foot">
       ${isInstalled() ? '' : `<button class="drawer-install" data-install-app>${icon('download', 15)} Instalar o Ficta</button>`}
+      ${window.__FICTA_NATIVE__ ? '' : `<a class="drawer-download" href="baixar.html">${icon('download', 14)} ${downloadLabel}</a>`}
       <span class="drawer-badge">${icon('shield', 15)} 100% fictício · 100% local</span>
       <p>Simulador para LARP, RPG de mesa, conteúdo e diversão. Nenhum valor é real e nada é enviado para a internet.</p>
       <p style="opacity:.75">Ficta ${CURRENT_VERSION} · protótipo</p>
@@ -395,6 +397,7 @@ function onboardingHtml() {
     </div>
     <div class="onboard-foot" style="text-align:center">
       <button type="button" class="text-btn" data-tour>Ver o que tem dentro ${icon('chevronRight', 12)}</button>
+      <div style="margin-top:12px"><a class="text-btn" href="baixar.html">${icon('download', 12)} ${isAndroid() ? 'Baixar o APK para Android' : isIos() ? 'Instalar no iPhone ou iPad' : 'Baixar o app no celular'}</a></div>
     </div>
   </div>`;
 }

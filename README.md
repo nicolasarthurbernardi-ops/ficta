@@ -28,6 +28,11 @@ PWA instalável; no Android há também o APK assinado **0.9.6**. O repositório
 `https://github.com/nicolasarthurbernardi-ops/ficta`; a pasta `ficta/` é a fonte e o
 repositório contém uma cópia publicada dela.
 
+**Página de download:** **https://nicolasarthurbernardi-ops.github.io/ficta/baixar.html**
+— tem o botão direto do APK, o QR code do site e o passo a passo para Android, iPhone
+e PWA. O link **Baixar o APK para Android** também aparece no onboarding e no rodapé
+do menu lateral.
+
 Para abrir no celular, aponte a câmera para o código:
 
 ![QR code do Ficta publicado](assets/ficta-pages-qr.png)
@@ -45,8 +50,8 @@ Para abrir no celular, aponte a câmera para o código:
   simulação.
 - **E-commerce** — painel de vendas, produtos, pedidos, métricas e notificações.
 - **Ajustes** — identidade, tema do cartão, bloqueio por PIN, Face ID simulado,
-  prévia do app no celular, troca da imagem do app, instalação PWA,
-  exportar/importar backup e apagar dados.
+  prévia do app no celular, troca da imagem do app, instalação PWA, download do APK
+  no Android, exportar/importar backup e apagar dados.
 - **Tipografia** — SF Pro variável embutida (`fonts/sf-pro-var.woff2`), na optical
   size Text (opsz 17) em toda a Carteira, inclusive no saldo, com algarismos
   proporcionais e centavos no mesmo tamanho, como no print. O subtítulo “perfil
@@ -76,12 +81,13 @@ Play Store. A versão publicada já está em **HTTPS**; localhost também serve 
 no computador. Qualquer host estático funciona, por exemplo GitHub Pages, Netlify ou
 Cloudflare Pages: basta enviar o conteúdo de `ficta/` (sem a pasta `android/`).
 
-**Android · APK:** baixe `ficta-0.9.6.apk` em
-`https://github.com/nicolasarthurbernardi-ops/ficta/releases/download/v0.9.6/ficta-0.9.6.apk`
-e abra o arquivo no aparelho. O Android pode pedir para permitir a instalação de apps
-dessa origem; o Ficta não pede internet e guarda tudo no próprio aparelho. O APK foi
-assinado com um keystore de demonstração local — para atualizar, use o mesmo keystore
-ou desinstale a versão antiga antes.
+**Android · APK:** baixe em
+`https://github.com/nicolasarthurbernardi-ops/ficta/releases/latest/download/ficta.apk`
+(link fixo para o APK mais recente) ou pela página `baixar.html`, e abra o arquivo no
+aparelho. O Android pode pedir para permitir a instalação de apps dessa origem; o
+Ficta não pede internet e guarda tudo no próprio aparelho. O APK foi assinado com um
+keystore de demonstração local — para atualizar, use o mesmo keystore ou desinstale a
+versão antiga antes.
 **iPhone/iPad:** abra no Safari › Compartilhar › **Adicionar à Tela de Início** ›
 Adicionar.
 **Android · PWA (alternativa):** abra no Chrome › menu de três pontos › **Instalar app**

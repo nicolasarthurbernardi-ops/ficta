@@ -501,7 +501,7 @@ body.has-sheet .view { overflow: hidden; }
   white-space: nowrap;
 }
 .device[data-mode="crypto"] .pill-btn, .sheet-backdrop.dark .pill-btn { background: #C9B8FF; color: #17102A; }
-.text-btn { border: 0; background: none; padding: 0; color: var(--muted); font-size: 12.5px; font-weight: 650; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+.text-btn { border: 0; background: none; padding: 0; color: var(--muted); font-size: 12.5px; font-weight: 650; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; text-decoration: none; }
 
 /* ---------- Seções e listas ---------- */
 .section { margin-top: 22px; }
@@ -1670,6 +1670,12 @@ button.mini-metric:active { transform: scale(.97); }
   cursor: pointer; touch-action: manipulation;
 }
 .drawer-install:active { transform: scale(.985); }
+.drawer-download {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  color: #2668D9; font-size: 12px; font-weight: 700; text-decoration: none;
+  padding: 5px 4px 1px;
+}
+.drawer-download:active { opacity: .7; }
 .drawer-badge { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 600; color: #40506A; }
 .drawer-badge .ic { color: #2668D9; }
 .drawer-foot p { font-size: 11px; line-height: 1.5; color: #7C89A0; }
