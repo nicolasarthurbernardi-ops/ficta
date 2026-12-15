@@ -28,6 +28,10 @@ Android. O repositório fica em
 `https://github.com/nicolasarthurbernardi-ops/ficta`; a pasta `ficta/` é a fonte e o
 repositório contém uma cópia publicada dela.
 
+Para abrir no celular, aponte a câmera para o código:
+
+![QR code do Ficta publicado](assets/ficta-pages-qr.png)
+
 ## O que tem dentro
 
 - **Banco** — conta corrente, poupança, cartão, PIX, transferências, pagamentos,
