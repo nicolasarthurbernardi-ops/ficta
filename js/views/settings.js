@@ -7,7 +7,7 @@ import {
 import {
   topbar, icon, esc, openSheet, openConfirm, toast, errorIn, downloadBlob,
 } from '../ui.js';
-import { APP_ICONS, applyAppIcon, installFlow, isInstalled, canPromptInstall } from '../pwa.js';
+import { APP_ICONS, applyAppIcon, installFlow, isInstalled, canPromptInstall, isAndroid } from '../pwa.js';
 
 function refresh() { document.dispatchEvent(new CustomEvent('ficta:refresh')); }
 
@@ -22,6 +22,8 @@ export function settingsView() {
   const installed = isInstalled();
   const canInstall = canPromptInstall();
   const nativeApp = !!window.__FICTA_NATIVE__;
+  const android = isAndroid();
+  const apkUrl = `https://github.com/nicolasarthurbernardi-ops/ficta/releases/download/v${CURRENT_VERSION}/ficta-${CURRENT_VERSION}.apk`;
 
   const html = `
     ${topbar({ title: 'Configurações', back: true })}
@@ -53,6 +55,7 @@ export function settingsView() {
         ${installed
           ? `<div class="install-done">${icon('check', 18)}<span><strong>App instalado</strong><small>${nativeApp ? 'Versão Android, sem navegador.' : 'Abrindo sem a barra do navegador.'}</small></span></div>`
           : `<button class="btn btn-primary btn-block" data-install>${icon(canInstall ? 'download' : 'share', 17)} ${canInstall ? 'Instalar o Ficta' : 'Como instalar no celular'}</button>`}
+        ${android && !nativeApp ? `<a class="btn btn-ghost btn-block" style="margin-top:10px" href="${apkUrl}" target="_blank" rel="noopener">${icon('download', 17)} Baixar o APK (Android 9+)</a>` : ''}
         <p class="sheet-note" style="padding:0 4px">${nativeApp ? 'No app Android, a imagem escolhida atualiza o ícone na tela inicial.' : 'O ícone vale para a próxima instalação. Se o Ficta já está na tela de início, remova e adicione de novo para atualizar a imagem.'}</p>
       </div>
 

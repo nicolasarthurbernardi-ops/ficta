@@ -45,6 +45,10 @@ A versão 0.9.6 tem duas formas de uso:
   `https://nicolasarthurbernardi-ops.github.io/ficta/`, com os quatro ícones e o
   service worker. No iPhone, a instalação é Safari › Compartilhar › Adicionar à Tela
   de Início; não existe IPA nativo.
+- **Download do APK dentro do app**: no Android rodando como PWA/navegador,
+  **Ajustes › Aplicativo** mostra o botão **Baixar o APK (Android 9+)**, ligado ao
+  anexo do release `v0.9.6`. No APK nativo o botão não aparece, porque o app já está
+  instalado.
 - **Face ID simulado e controles ocultos** preservados: sem câmera, PIN local;
   toque triplo ou long-press (~650 ms) nos saldos, tokens, cartões e títulos edita os
   dados; o FAB abre as ações rápidas; o gráfico do topo abre a alocação.
@@ -139,16 +143,27 @@ arte, ícone proprietário ou código da Phantom (ou do LarpBank) foi copiado.
   `qa-tokens-096.mjs` registraram os resultados acima e as capturas
   `final-096-top.png`, `final-096-tokens2.png` e `final-096-market.png`.
 - APK: validação estática descrita acima; instalação física pendente.
+- **Publicação validada no domínio real** (15/12/2026): commit
+  `510e71e3a32201852846ee52f8fab05890e557c7`, Pages em `built`, service worker
+  `ficta-v0.9.6` ativo e caches antigos removidos. Em 390×844: título “Carteira”,
+  saldo com centavos, gráfico com os cinco períodos, cinco ações
+  (`buy/swap/send/receive/stake`), oito tokens, cartão Dinheiro, FAB e
+  `scrollWidth` 390/390; zero erros de console; drawer “Ficta 0.9.6 · protótipo”.
+- **Ajustes no Android**: com UA de Android, o botão **Baixar o APK (Android 9+)**
+  aparece em Aplicativo com o href do release, sem overflow (390/390) e sem erros.
+- **Download do release**: `HTTP 200`, `content-type
+  application/vnd.android.package-archive`, 2.255.907 bytes.
 
 ## Publicação
 
 - **Site:** `https://nicolasarthurbernardi-ops.github.io/ficta/` (GitHub Pages,
-  branch `main`, raiz, `.nojekyll`). A versão 0.9.6 será publicada com o cache
-  `ficta-v0.9.6`.
+  branch `main`, raiz, `.nojekyll`). A versão 0.9.6 está no ar com o cache
+  `ficta-v0.9.6` e o service worker em rede-primeiro.
 - **Repositório:** `https://github.com/nicolasarthurbernardi-ops/ficta`.
-- **APK:** `ficta/android/dist/ficta-0.9.6.apk` e, quando publicado, o anexo
-  `v0.9.6` em GitHub Releases:
+- **APK:** `ficta/android/dist/ficta-0.9.6.apk` e o anexo do release `v0.9.6`:
   `https://github.com/nicolasarthurbernardi-ops/ficta/releases/tag/v0.9.6`.
+  Download direto:
+  `https://github.com/nicolasarthurbernardi-ops/ficta/releases/download/v0.9.6/ficta-0.9.6.apk`.
 - O keystore e a pasta `android/` não fazem parte do site publicado.
 
 ## Estrutura
@@ -205,7 +220,7 @@ por CDN.
 
 1. Instalar o APK em um Android 9+ físico e validar abertura, troca dos quatro
    ícones, backup em Downloads, importação e offline real.
-2. Se necessário, publicar o APK em GitHub Releases e ligar o botão de download na
-   página pública para usuários Android.
+2. Usar um keystore de produção antes de distribuir fora do círculo pessoal; o
+   certificado atual é de demonstração.
 3. Polir a animação do Face ID e o encaixe da busca com o teclado virtual aberto.
 4. Levar o mesmo nível de detalhe visual para Ações e PnL.

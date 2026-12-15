@@ -85,7 +85,7 @@ ou desinstale a versão antiga antes.
 **iPhone/iPad:** abra no Safari › Compartilhar › **Adicionar à Tela de Início** ›
 Adicionar.
 **Android · PWA (alternativa):** abra no Chrome › menu de três pontos › **Instalar app**
-› Instalar.
+› Instalar. No Android, **Ajustes › Aplicativo** também mostra o botão **Baixar o APK**.
 
 O sistema captura o ícone no momento da instalação. Se o Ficta já estiver na tela de
 início, remova e adicione de novo depois de trocar a imagem do app.
