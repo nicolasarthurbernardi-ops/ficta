@@ -163,6 +163,15 @@ arte, ícone proprietário ou código da Phantom (ou do LarpBank) foi copiado.
   (390/390 e 320/320), fonte SF Pro carregada, botão do APK visível com o href
   `releases/latest/download/ficta.apk`, QR code carregado e zero erros de console.
   O link do APK aparece no onboarding e no drawer, ambos levando a `baixar.html`.
+- **Publicação da página de download** (15/12/2026): commit
+  `a7f96ed893e1a23b5ee7399e2a9008217f858e9d`, Pages em `built`. No domínio real,
+  `baixar.html` abriu em 390×844 e 320×700 sem overflow (390/390 e 320/320), fonte
+  SF Pro carregada, botão do APK visível e apontando para o link fixo do release,
+  QR code carregado e zero erros de console. O onboarding e o drawer exibiram
+  “Baixar o APK para Android” levando a `baixar.html`, e os Ajustes mantiveram o
+  botão direto com o href estável. As capturas públicas são
+  `public-download-096-390.png`, `public-download-096-320.png`,
+  `public-download-onboard-096.png` e `public-download-drawer-096.png`.
 - **Download do release**: `HTTP 200`, `content-type
   application/vnd.android.package-archive`, 2.260.071 bytes; o anexo fixo
   `ficta.apk` tem o mesmo tamanho.
