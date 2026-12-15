@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#EEF3FB">
+  <meta name="description" content="Ficta — simulador de banco, cripto, ações, cartões de resultado e e-commerce. Tudo fictício, tudo local, sem paywall.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Ficta">
+  <meta name="application-name" content="Ficta">
+  <title>Ficta — finanças fictícias</title>
+  <link rel="manifest" href="manifest-azul.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/app-azul-180.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="icons/app-azul-192.png">
+  <link rel="preload" href="fonts/sf-pro-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="backdrop-art" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="grid-lines"></span>
+  </div>
+  <div id="device" class="device" data-mode="bank"></div>
+  <div id="overlay-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <noscript>
+    <div style="position:fixed;inset:0;display:grid;place-content:center;background:linear-gradient(165deg,#07145C,#081B78 52%,#050D3F);color:#fff;font-family:system-ui;padding:24px;text-align:center;z-index:99">
+      <strong>Ficta precisa de JavaScript</strong>
+      <span style="margin-top:8px;color:#AFC0EB">Este simulador roda inteiramente no seu navegador.</span>
+    </div>
+  </noscript>
+</body>
+</html>
