@@ -12,6 +12,12 @@ pedido e notificação é inventado e fica apenas no `localStorage` do aparelho
 
 ## Entregue nesta etapa
 
+- **Publicação em HTTPS**: a versão 0.9.5 está em
+  `https://nicolasarthurbernardi-ops.github.io/ficta/`, publicada a partir do
+  repositório público `nicolasarthurbernardi-ops/ficta` no GitHub Pages (branch
+  `main`, raiz, com `.nojekyll`). O build terminou como `built`, o site responde 200
+  e os caminhos relativos mantêm manifests, ícones e service worker funcionando na
+  subpasta `/ficta/`.
 - **Imagem do app e instalação**: `assets/ficta-no-celular.jpg` é o mockup de
   divulgação (1600×2000), com a Carteira aberta em um iPhone e a chamada “Troque a
   imagem do app”. Em **Ajustes › Aplicativo**, a imagem abre em um sheet com botão de
@@ -26,8 +32,8 @@ pedido e notificação é inventado e fica apenas no `localStorage` do aparelho
   rodapé do menu lateral) usa o `beforeinstallprompt` do Chrome quando existe e, no
   iPhone ou em navegadores sem convite nativo, abre o passo a passo de Safari ›
   Compartilhar › Adicionar à Tela de Início e de Chrome › menu de três pontos ›
-  Instalar app. O app instalado não mostra o botão de instalação. Para instalar de
-  verdade, a pasta precisa estar publicada em HTTPS; não há `.apk` nem `.ipa`.
+  Instalar app. O app instalado não mostra o botão de instalação. A versão atual está
+  publicada em HTTPS; não há `.apk` nem `.ipa`.
 - **Tipografia igual à do print**: a fonte **SF Pro** (variável, subset latino) vai
   embutida em `fonts/sf-pro-var.woff2`, sem CDN. A Carteira usa a **SF Pro Text**
   (opsz 17) em toda a tela — inclusive no saldo grande —, com vírgula curva e letras
@@ -143,6 +149,11 @@ ficta/
   Início.
 - `test-android-095.mjs`: com user agent de Android, o sheet abre em “Android ·
   Chrome” com os quatro passos do menu de três pontos › Instalar app.
+- **URL pública** (`https://nicolasarthurbernardi-ops.github.io/ficta/`): contexto
+  seguro, manifest azul sem erros, `Page.getInstallabilityErrors` vazio, service
+  worker com escopo `/ficta/` ativo e controlando, troca Verde → Azul refletida no
+  manifest, `apple-touch-icon` e favicon, recarga offline com Carteira e 46 entradas
+  em cache, zero requisições externas e zero erros de console.
 - `test-drawer-095.mjs`: menu lateral com o botão “Instalar o Ficta” no rodapé.
 - `test-tab-switch.mjs`: Carteira com dock sem FAB e FAB central na barra; Mercado
   com dock + FAB e barra oculta; volta à Carteira sem erros.
@@ -163,5 +174,6 @@ ficta/
 - Polir ainda mais a animação do Face ID (sucesso/erro) e o encaixe da doca em telas
   com teclado virtual aberto.
 - Revisar a aba Ações e o PnL com o mesmo nível de detalhe visual.
-- Testar a instalação em aparelho físico depois de publicar a pasta em HTTPS,
-  conferindo o ícone escolhido no iPhone e no Android.
+- Instalar a versão publicada no iPhone e no Android a partir de
+  `https://nicolasarthurbernardi-ops.github.io/ficta/` e conferir o ícone escolhido;
+  a URL HTTPS já está pronta.
