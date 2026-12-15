@@ -109,6 +109,7 @@ ficta/
   assets/
     ficta-no-celular.jpg
     ficta-no-celular-thumb.jpg
+    ficta-pages-qr.png
   css/app.css
   fonts/sf-pro-var.woff2
   icons/
