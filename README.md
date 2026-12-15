@@ -16,8 +16,17 @@ python -m http.server 4182 --bind 127.0.0.1
 Abra `http://127.0.0.1:4182/`.
 
 Para ver no celular na mesma rede, troque para `--bind 0.0.0.0` e abra o IP do
-computador no aparelho. A navegação e a arte funcionam; para instalar como PWA e
-manter o service worker, publique a pasta em HTTPS.
+computador no aparelho. A navegação e a arte funcionam; para instalar como PWA, use a
+versão publicada em HTTPS.
+
+## App publicado
+
+**https://nicolasarthurbernardi-ops.github.io/ficta/**
+
+A versão 0.9.5 está no GitHub Pages, em HTTPS, pronta para instalar no iPhone e no
+Android. O repositório fica em
+`https://github.com/nicolasarthurbernardi-ops/ficta`; a pasta `ficta/` é a fonte e o
+repositório contém uma cópia publicada dela.
 
 ## O que tem dentro
 
@@ -56,10 +65,10 @@ Em **Ajustes › Aplicativo**:
 - O botão também aparece no rodapé do menu lateral.
 
 O Ficta é um **PWA**: não existe `.apk` nem `.ipa` e não passa pela App Store ou Play
-Store. Ele é instalado pelo navegador e abre em tela cheia como um app normal. Para
-isso, a pasta precisa estar publicada em **HTTPS** (localhost também serve para
-testar no computador). Qualquer host estático funciona, por exemplo GitHub Pages,
-Netlify ou Cloudflare Pages: basta enviar o conteúdo de `ficta/`.
+Store. Ele é instalado pelo navegador e abre em tela cheia como um app normal. A
+versão publicada já está em **HTTPS**; localhost também serve para testar no
+computador. Qualquer host estático funciona, por exemplo GitHub Pages, Netlify ou
+Cloudflare Pages: basta enviar o conteúdo de `ficta/`.
 
 **iPhone/iPad:** abra no Safari › Compartilhar › **Adicionar à Tela de Início** ›
 Adicionar.
@@ -70,7 +79,9 @@ início, remova e adicione de novo depois de trocar a imagem do app.
 
 ### Publicar em HTTPS
 
-Para instalar no celular de verdade, coloque a pasta em um host estático com HTTPS:
+A versão atual já está publicada em
+`https://nicolasarthurbernardi-ops.github.io/ficta/`. Para publicar uma cópia própria,
+coloque a pasta em um host estático com HTTPS:
 
 - **Netlify Drop** — arraste a pasta `ficta/` para `app.netlify.com/drop` e use a URL
   gerada.
