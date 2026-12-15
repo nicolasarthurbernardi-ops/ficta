@@ -1,6 +1,6 @@
 # Ficta — estado do projeto
 
-Última atualização: 2026-12-14 · versão **0.9.6**
+Última atualização: 2026-12-15 · versão **0.9.6**
 
 ## Visão geral
 
