@@ -175,6 +175,14 @@ arte, ícone proprietário ou código da Phantom (ou do LarpBank) foi copiado.
 - **Download do release**: `HTTP 200`, `content-type
   application/vnd.android.package-archive`, 2.260.071 bytes; o anexo fixo
   `ficta.apk` tem o mesmo tamanho.
+- **Links curtos e iPhone** (15/12/2026): a página passou a usar
+  `https://is.gd/fictaapp` (site), `https://is.gd/fictabaixar` (download) e
+  `https://is.gd/fictaapk` (APK); o QR code e o botão do APK usam os links
+  curtos. Em user agent de iPhone, `baixar.html` esconde os cartões de Android
+  e mostra “Instalar no iPhone” com os passos do Safari; em Android, o cartão
+  do APK continua. QA em 390×844: iOS e Android sem overflow (390/390), zero
+  erros; captura `ios-card-390.png`. A migração para `ficta-app.github.io`
+  continua pendente da criação da organização `ficta-app`.
 
 ## Publicação
 

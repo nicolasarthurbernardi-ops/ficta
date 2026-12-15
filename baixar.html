@@ -138,6 +138,15 @@
     .iphone p { color: #B9C8EE; }
     .iphone .step b { background: rgba(217, 244, 91, .16); color: var(--lime); }
     .iphone .step span { color: #D9E3FF; }
+    .ios-card { display: none; margin-bottom: 18px; background: #0C1B52; color: #fff; border: 1px solid rgba(255, 255, 255, .12); box-shadow: none; }
+    .ios-card h2 { color: #fff; }
+    .ios-card .meta { color: #B9C8EE; }
+    .ios-card .step b { background: rgba(217, 244, 91, .16); color: var(--lime); }
+    .ios-card .step span { color: #D9E3FF; }
+    .ios-card .under { color: #B9C8EE; text-align: left; }
+    .ios-card .btn-apk { margin-top: 18px; }
+    .is-ios .ios-card { display: block; }
+    .is-ios .android-card, .is-ios .android-howto, .is-ios .iphone-card, .is-ios .android-pwa { display: none; }
     .round-link {
       display: inline-flex; align-items: center; gap: 6px; margin-top: 15px;
       color: var(--lime); font-size: 12.5px; font-weight: 750; text-decoration: none;
@@ -196,8 +205,21 @@
       <p>Banco, cripto, ações, loja e notificações que parecem reais — tudo inventado e guardado apenas no seu aparelho.</p>
     </section>
 
+    <section class="card ios-card" aria-labelledby="ios-title">
+      <span class="platform">iPhone / iPad</span>
+      <h2 id="ios-title">Instalar no iPhone</h2>
+      <p class="meta">Pelo Safari, na Tela de Início<br>Sem App Store e sem APK</p>
+      <div class="steps">
+        <div class="step"><b>1</b><span>Abra o site no <strong>Safari</strong>.</span></div>
+        <div class="step"><b>2</b><span>Toque em <strong>Compartilhar</strong>.</span></div>
+        <div class="step"><b>3</b><span>Escolha <strong>Adicionar à Tela de Início</strong> e confirme.</span></div>
+      </div>
+      <p class="under">A Apple não permite instalar APK no iPhone. O Ficta vira app pela Tela de Início e funciona offline depois da primeira carga.</p>
+      <a class="btn-apk" href="./">Abrir o Ficta agora</a>
+    </section>
+
     <main class="grid">
-      <section class="card download-card">
+      <section class="card download-card android-card">
         <span class="platform">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8.5h10M7 8.5a5 5 0 0 0 0 7h10a5 5 0 0 0 0-7H7Z" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12h.01M15.5 12h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
           Android
@@ -227,7 +249,7 @@
       </section>
 
       <aside class="side">
-        <section class="card">
+        <section class="card android-howto">
           <h3>Como instalar o APK</h3>
           <p>Leva menos de um minuto no Android.</p>
           <div class="steps">
@@ -238,7 +260,7 @@
           </div>
         </section>
 
-        <section class="card iphone">
+        <section class="card iphone iphone-card">
           <h3>No iPhone e iPad</h3>
           <p>Não existe IPA: o Ficta vira app pela Tela de Início.</p>
           <div class="steps">
@@ -249,7 +271,7 @@
           <a class="round-link" href="./">Abrir o site agora →</a>
         </section>
 
-        <section class="card">
+        <section class="card android-pwa">
           <h3>Prefere PWA no Android?</h3>
           <p>No Chrome, abra o site, toque no menu de três pontos e escolha <strong>Instalar app</strong>. Funciona igual ao APK, direto pelo navegador.</p>
         </section>
@@ -261,5 +283,12 @@
       <span><a href="./">Abrir o Ficta</a></span>
     </footer>
   </div>
+  <script>
+    (() => {
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (isIOS) document.documentElement.classList.add('is-ios');
+    })();
+  </script>
 </body>
 </html>
